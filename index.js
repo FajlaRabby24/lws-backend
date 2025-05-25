@@ -2,21 +2,18 @@ const express = require("express");
 const app = express();
 
 const adminRoute = express.Router();
-const publicRoute = express.Router();
+
 adminRoute.get("/dashboard", (req, res) => {
-  console.log(req.baseUrl);
+  console.log(req.originalUrl); // /admin/dashboard
+  console.log(req.url); // /dashboard
   res.send("we are in admin dashboardd");
-});
-publicRoute.get("/login", (req, res) => {
-  console.log(req.baseUrl);
-  res.send("we are in public login");
 });
 
 app.use("/admin", adminRoute);
-app.use("/public", publicRoute);
 
 app.get("/user/:id", (req, res) => {
-  console.log(req.baseUrl);
+  console.log(req.originalUrl); // user/4
+  console.log(req.url); //user/4
   res.send("hello world");
 });
 
